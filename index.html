@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Парусный маршрут: Ренессанс, море и звёзды — путешествие по Италии">
+    <title>Ренессанс, море и звёзды | Парусный маршрут</title>
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="nav">
+        <div class="nav-container">
+            <a href="#" class="logo">Ренессанс, море и звёзды</a>
+            <ul class="nav-menu">
+                <li><a href="#route">Маршрут</a></li>
+                <li><a href="#locations">Локации</a></li>
+                <li><a href="#highlights">Главные события</a></li>
+                <li><a href="#faq">Вопросы</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <header class="hero">
+        <div class="hero-overlay"></div>
+        <div class="hero-content">
+            <h1 class="hero-title">Ренессанс, море и звёзды</h1>
+            <p class="hero-subtitle">Парусное путешествие по Италии</p>
+            <p class="hero-dates">5–15 августа 2025</p>
+            <p class="hero-date">~250 морских миль • 9 локаций • 3 региона</p>
+            <div class="hero-buttons">
+                <a href="https://t.me/olashmanov" class="cta-button cta-primary" target="_blank" rel="noopener noreferrer">Записаться на тур</a>
+                <a href="#route" class="cta-button cta-secondary">Смотреть маршрут</a>
+            </div>
+        </div>
+        <div class="stars"></div>
+    </header>
+
+    <!-- Catamaran Section -->
+    <section class="section catamaran-section">
+        <div class="container">
+            <div class="section-header">
+                <h2>Lagoon 55 Catamaran</h2>
+                <p class="section-subtitle">Наш дом на воде</p>
+            </div>
+            <div class="catamaran-grid">
+                <div class="catamaran-image">
+                    <img src="https://admin.catamarans-lagoon.com/sites/default/files/2023-06/L55_NCF3462_web%20%281%29.jpg" alt="Lagoon 55 Catamaran">
+                </div>
+                <div class="catamaran-info">
+                    <h3>Роскошный катамаран Lagoon 55</h3>
+                    <ul>
+                        <li>16.8 метров роскоши и комфорта</li>
+                        <li>5 просторных кают с собственными санузлами</li>
+                        <li>Огромная флайбридж с панорамным видом</li>
+                        <li>Открытая носовая палуба для звёздного неба</li>
+                        <li>Профессиональная кухня и салон премиум-класса</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="gallery-grid">
+                <img src="https://thearchitect.pro/uploads/prew/articles/serg_x/main_pic_big/pic_1341314092.jpg" alt="Sailing in Italy">
+                <img src="https://images.unsplash.com/photo-1559827260-dc66d52bef19?w=600&q=80" alt="Catamaran deck">
+                <img src="https://images.unsplash.com/photo-1540946485063-a40da27545f8?w=600&q=80" alt="Sunset sailing">
+            </div>
+        </div>
+    </section>
+
+    <!-- Map Section -->
+    <section id="route" class="section map-section">
+        <div class="container">
+            <div class="section-header">
+                <h2>Маршрут путешествия</h2>
+            </div>
+            <div id="map" class="map-container"></div>
+            <p class="map-caption">Интерактивная карта маршрута: Генуя → Рим</p>
+        </div>
+    </section>
+
+    <!-- Regions Overview -->
+    <section class="section section-alt">
+        <div class="container">
+            <div class="regions-grid">
+                <div class="region-card">
+                    <h3>Лигурия</h3>
+                    <p>Генуя • Портовенере • Чинкве-Терре</p>
+                </div>
+                <div class="region-card">
+                    <h3>Тоскана</h3>
+                    <p>Ливорно • Флоренция • Эльба • Порто-Санто-Стефано</p>
+                </div>
+                <div class="region-card">
+                    <h3>Лацио</h3>
+                    <p>Чивитавеккья • Рим</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Locations Section -->
+    <section id="locations" class="section">
+        <div class="container">
+            <div class="section-header">
+                <h2>Локации маршрута</h2>
+            </div>
+
+            <!-- Liguria -->
+            <div class="region-block">
+                <h3 class="region-title">Лигурия</h3>
+
+                <div class="location-card">
+                    <div class="location-number">1</div>
+                    <div class="location-content">
+                        <h4>Генуя (Genoa)</h4>
+                        <ul>
+                            <li>Старт путешествия, аренда катамарана</li>
+                            <li>Старый город, дворцы Палацци деи Ролли, Палаццо Россо и Бьянко</li>
+                            <li><strong>Лекция:</strong> «Рождение Ренессанса»</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="location-card">
+                    <div class="location-number">2</div>
+                    <div class="location-content">
+                        <h4>Портовенере (Portovenere)</h4>
+                        <ul>
+                            <li>Живописный порт с крепостью и церковью Святого Петра</li>
+                            <li>Вид на залив поэтов</li>
+                            <li><strong>Лекция:</strong> «Готика и ранний Ренессанс в Лигурии»</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="location-card">
+                    <div class="location-number">3</div>
+                    <div class="location-content">
+                        <h4>Чинкве-Терре (Cinque Terre)</h4>
+                        <ul>
+                            <li>Вернацца, Манарола, Корнилья — пешие прогулки, виноградники</li>
+                            <li>Обед в траттории с видом на море</li>
+                            <li><strong>Лекция:</strong> «Пейзаж в искусстве Возрождения»</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Tuscany -->
+            <div class="region-block">
+                <h3 class="region-title">Тоскана</h3>
+
+                <div class="location-card">
+                    <div class="location-number">4</div>
+                    <div class="location-content">
+                        <h4>Ливорно (Livorno)</h4>
+                        <ul>
+                            <li>Портовый город эпохи Медичи, венецианский квартал каналов</li>
+                            <li>Ужин в рыбном ресторане</li>
+                            <li><strong>Лекция:</strong> «Тоскана и рождение гуманизма»</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="location-card">
+                    <div class="location-number">5</div>
+                    <div class="location-content">
+                        <h4>Флоренция (Florence)</h4>
+                        <ul>
+                            <li>Однодневная поездка из Ливорно</li>
+                            <li>Уффици, Дуомо, Понте Веккьо, Палаццо Веккьо</li>
+                            <li><strong>Лекция:</strong> «Медичи и искусство власти»</li>
+                            <li>Обед в тосканской траттории</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="location-card highlight-card">
+                    <div class="location-number">6</div>
+                    <div class="location-content">
+                        <h4>Остров Эльба (Elba)</h4>
+                        <ul>
+                            <li>Портоферайо (крепость Медичи, дом Наполеона)</li>
+                            <li>Бухта Porto Azzurro или Fetovaia — стоянка под звёздами</li>
+                            <li><strong>Лекция:</strong> «Микеланджело — титан Ренессанса»</li>
+                            <li><strong class="highlight">Главное событие: ночь Персеид (12-13 августа)</strong></li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="location-card">
+                    <div class="location-number">7</div>
+                    <div class="location-content">
+                        <h4>Порто-Санто-Стефано (Porto Santo Stefano)</h4>
+                        <ul>
+                            <li>Очаровательный порт Монте-Арджентарио</li>
+                            <li>Гастрономический ужин с тосканским вином</li>
+                            <li><strong>Лекция:</strong> «Рафаэль и гармония Высокого Ренессанса»</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Lazio -->
+            <div class="region-block">
+                <h3 class="region-title">Лацио</h3>
+
+                <div class="location-card">
+                    <div class="location-number">8</div>
+                    <div class="location-content">
+                        <h4>Чивитавеккья (Civitavecchia)</h4>
+                        <ul>
+                            <li>Морской порт к северу от Рима</li>
+                            <li>Удобный трансфер в столицу</li>
+                            <li>Финальные ужины, отдых в марине</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="location-card">
+                    <div class="location-number">9</div>
+                    <div class="location-content">
+                        <h4>Рим (Rome)</h4>
+                        <ul>
+                            <li>Ватикан, Сикстинская капелла, Собор Святого Петра</li>
+                            <li>Галерея Боргезе, Пьяцца Навона, Пантеон</li>
+                            <li><strong>Финальная лекция:</strong> «Апогей и закат Ренессанса»</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Highlights Section -->
+    <section id="highlights" class="section section-alt">
+        <div class="container">
+            <div class="section-header">
+                <h2>Главные события</h2>
+            </div>
+            <div class="highlights-grid">
+                <div class="highlight-item">
+                    <h3>Ночь Персеид на Эльбе</h3>
+                    <p>12-13 августа: наблюдение метеорного потока (60-80 метеоров/час) под звёздным небом в тихой бухте</p>
+                </div>
+                <div class="highlight-item">
+                    <h3>Серия лекций о Ренессансе</h3>
+                    <p>От рождения Ренессанса в Генуе до его апогея в Риме — искусствоведческие лекции в каждой локации</p>
+                </div>
+                <div class="highlight-item">
+                    <h3>Гастрономия Италии</h3>
+                    <p>Песто в Генуе, морепродукты в Ливорно, тосканские вина, римская кухня</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section id="faq" class="section faq-section">
+        <div class="container">
+            <div class="section-header">
+                <h2>Частые вопросы</h2>
+            </div>
+            <div class="faq-container">
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <h3>Какой уровень подготовки требуется для участия?</h3>
+                        <span class="faq-toggle">+</span>
+                    </div>
+                    <div class="faq-answer">
+                        <p>Никакого опыта в яхтинге не требуется. На борту будет профессиональный шкипер, который управляет катамараном. Вы можете по желанию участвовать в управлении парусами или просто наслаждаться путешествием.</p>
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <h3>Что входит в стоимость тура?</h3>
+                        <span class="faq-toggle">+</span>
+                    </div>
+                    <div class="faq-answer">
+                        <p>В стоимость включено: аренда катамарана Lagoon 55, услуги профессионального шкипера, все лекции искусствоведа, стоянки в маринах, постельное бельё и полотенца. Питание, наземные экскурсии и личные расходы оплачиваются отдельно.</p>
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <h3>Сколько человек будет в группе?</h3>
+                        <span class="faq-toggle">+</span>
+                    </div>
+                    <div class="faq-answer">
+                        <p>Lagoon 55 вмещает комфортно до 10 гостей в 5 каютах. Мы формируем небольшие группы для максимального комфорта каждого участника.</p>
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <h3>Как проходит бронирование?</h3>
+                        <span class="faq-toggle">+</span>
+                    </div>
+                    <div class="faq-answer">
+                        <p>Свяжитесь со мной в Telegram (@olashmanov), и я отвечу на все ваши вопросы, расскажу детали программы и стоимости. После этого мы оформим бронирование с предоплатой для резервирования места.</p>
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <h3>Какая погода ожидается в августе?</h3>
+                        <span class="faq-toggle">+</span>
+                    </div>
+                    <div class="faq-answer">
+                        <p>Август — идеальное время для плавания по Тирренскому морю. Средняя температура +28-30°C, вода +24-26°C. Преобладают устойчивые северо-западные ветра, идеальные для комфортного плавания под парусом.</p>
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <h3>Что взять с собой?</h3>
+                        <span class="faq-toggle">+</span>
+                    </div>
+                    <div class="faq-answer">
+                        <p>Лёгкая летняя одежда, купальные принадлежности, удобная обувь с мягкой подошвой для палубы, солнцезащитные средства, головной убор, солнечные очки. Для вечерних лекций и ужинов — элегантная casual-одежда. Подробный список вышлю при бронировании.</p>
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <h3>Есть ли Wi-Fi на борту?</h3>
+                        <span class="faq-toggle">+</span>
+                    </div>
+                    <div class="faq-answer">
+                        <p>Да, на катамаране есть Wi-Fi, но скорость зависит от удалённости от берега. В маринах доступен стабильный интернет. Рекомендую приобрести местную SIM-карту для стабильной связи.</p>
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <h3>Можно ли присоединиться к туру с детьми?</h3>
+                        <span class="faq-toggle">+</span>
+                    </div>
+                    <div class="faq-answer">
+                        <p>Да, дети приветствуются! Катамаран безопасен для семейного отдыха. Однако учитывайте, что программа включает культурные лекции, которые могут быть интересны подросткам и взрослым. Для детей младше 12 лет предоставляется скидка.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <p>Ренессанс, море и звёзды</p>
+            <p class="footer-subtitle">3 региона • 9 локаций • ~250 морских миль</p>
+        </div>
+    </footer>
+
+    <!-- Floating CTA Button -->
+    <a href="https://t.me/olashmanov" class="floating-cta" target="_blank" rel="noopener noreferrer">
+        Записаться на тур
+    </a>
+
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script src="js/script.js"></script>
+</body>
+</html>
